@@ -1,0 +1,388 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7f1">
+<meta name="description" content="NutriTrack AI — your personal nutrition companion.">
+<title>NutriTrack AI — Eat Smart. Live Better.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+<a class="brand" href="#dashboard">
+<span class="brand-mark">n<span>+</span></span>
+<span>nutri<span class="brand-light">track</span>
+<small>AI NUTRITION COMPANION</small></span>
+</a>
+<div class="side-label">WORKSPACE</div>
+<nav id="sideNav">
+<button class="nav-link active" data-page="dashboard">◫ Overview</button>
+<button class="nav-link" data-page="journal">▤ Food journal</button>
+<button class="nav-link" data-page="scanner">◎ Food scanner <b class="new-tag">AI</b></button>
+<button class="nav-link" data-page="planner">✳ AI meal planner</button>
+<button class="nav-link" data-page="calculator">⌕ Food calculator</button>
+<button class="nav-link" data-page="progress">↗ Progress</button>
+<button class="nav-link" data-page="assistant">✧ AI assistant</button>
+</nav>
+<div class="sidebar-bottom">
+<div class="side-tip">
+<b>Small steps,</b>
+<b>lasting change.</b>
+<p>Consistency beats perfection. Keep showing up for yourself.</p>
+</div>
+<button class="nav-link" data-page="settings">⚙ Settings</button>
+<div class="user-mini">
+<div class="avatar" id="sideAvatar">N</div>
+<div><b id="sideName">Your profile</b><small>Personal workspace</small></div>
+<button id="themeToggle" title="Toggle theme">◐</button>
+</div>
+</div>
+</aside>
+
+<main class="main-area">
+<header class="topbar">
+<div>
+<span class="eyebrow" id="dateLabel">YOUR DAILY WELLNESS</span>
+<h1 id="pageTitle">Overview</h1>
+</div>
+<div class="top-actions">
+<span class="sync-pill">● Saved on this device</span>
+<button class="icon-btn" id="topTheme">◐</button>
+<button class="profile-chip" data-page="profile">
+<span class="avatar small" id="topAvatar">N</span>
+<span id="topName">Set up profile</span> ⌄
+</button>
+</div>
+</header>
+
+<div class="content">
+<section class="page active" id="page-dashboard">
+<div class="welcome-row">
+<div>
+<p class="eyebrow">YOUR PERSONAL NUTRITION SPACE</p>
+<h2>Good things start<br>with <em>good choices.</em></h2>
+<p class="muted" id="welcomeText">Set up your profile to make your nutrition journey personal.</p>
+</div>
+<div class="quote-card">
+<span>✦ TODAY'S REMINDER</span>
+<p id="quoteText">Nourish your body. It’s the only place you have to live.</p>
+<small>— Your daily nudge</small>
+</div>
+</div>
+
+<div class="stat-grid">
+<article class="stat-card calorie-card">
+<div class="stat-head"><span>Calories consumed</span><span>◉</span></div>
+<div class="stat-number"><strong id="dashCalories">0</strong><small>kcal</small></div>
+<div class="progress-track"><span id="calorieBar"></span></div>
+<div class="stat-foot"><span id="calorieRemaining">Set a daily goal</span><span id="caloriePercent">0%</span></div>
+</article>
+<article class="stat-card">
+<div class="stat-head">Protein <span class="macro-dot protein"></span></div>
+<div class="stat-number"><strong id="dashProtein">0</strong><small>g</small></div>
+<div class="progress-track"><span id="proteinBar"></span></div>
+<div class="stat-foot"><span>Daily target</span><span id="proteinTarget">—</span></div>
+</article>
+<article class="stat-card">
+<div class="stat-head">Carbs <span class="macro-dot carbs"></span></div>
+<div class="stat-number"><strong id="dashCarbs">0</strong><small>g</small></div>
+<div class="progress-track"><span id="carbsBar"></span></div>
+<div class="stat-foot"><span>Daily target</span><span id="carbsTarget">—</span></div>
+</article>
+<article class="stat-card">
+<div class="stat-head">Healthy fats <span class="macro-dot fats"></span></div>
+<div class="stat-number"><strong id="dashFat">0</strong><small>g</small></div>
+<div class="progress-track"><span id="fatBar"></span></div>
+<div class="stat-foot"><span>Daily target</span><span id="fatTarget">—</span></div>
+</article>
+</div>
+
+<div class="dashboard-grid">
+<article class="panel nutrition-panel">
+<div class="panel-heading">
+<div><span class="eyebrow">YOUR DAILY BALANCE</span><h3>Nutrition overview</h3></div>
+<span class="date-chip" id="todayChip">Today</span>
+</div>
+<div class="ring-layout">
+<div class="big-ring" id="calorieRing">
+<div><strong id="ringValue">0%</strong><small>daily goal</small></div>
+</div>
+<div class="ring-legend">
+<div><span class="legend-dot protein"></span><div><b id="ringProtein">0g</b><small>Protein</small></div></div>
+<div><span class="legend-dot carbs"></span><div><b id="ringCarbs">0g</b><small>Carbs</small></div></div>
+<div><span class="legend-dot fats"></span><div><b id="ringFat">0g</b><small>Fat</small></div></div>
+</div>
+</div>
+<div class="nutrition-score">
+<div><b>Daily nutrition score</b><small id="scoreHint">Log meals to see your score</small></div>
+<strong id="nutritionScore">—<small>/100</small></strong>
+</div>
+</article>
+
+<article class="panel water-panel">
+<div class="panel-heading">
+<div><span class="eyebrow">STAY HYDRATED</span><h3>Water tracker</h3></div>
+<span class="water-icon">♧</span>
+</div>
+<div class="water-count"><strong id="waterCount">0</strong><span>/ 8 glasses</span></div>
+<div class="water-glasses" id="waterGlasses"></div>
+<p class="muted small-text">A little sip, a little progress.</p>
+<button class="btn btn-dark full" id="addWater">＋ Add a glass</button>
+</article>
+
+<article class="panel chart-panel">
+<div class="panel-heading">
+<div><span class="eyebrow">YOUR WEEK AT A GLANCE</span><h3>Calorie rhythm</h3></div>
+<span class="subtle-label">Last 7 days</span>
+</div>
+<div class="chart-wrap"><canvas id="weekChart"></canvas></div>
+</article>
+
+<article class="panel meals-panel">
+<div class="panel-heading">
+<div><span class="eyebrow">FUEL YOUR DAY</span><h3>Today's meals</h3></div>
+<button class="text-btn" data-page="journal">View journal ↗</button>
+</div>
+<div id="mealOverview" class="meal-overview"></div>
+</article>
+</div>
+
+<div class="bottom-cta">
+<div>
+<span class="eyebrow">A BETTER DAY, ONE MEAL AT A TIME</span>
+<h3>Make your next meal count.</h3>
+<p>Get a meal idea that fits your goals and what’s in your kitchen.</p>
+</div>
+<button class="btn btn-lime" data-page="assistant">Ask your AI nutritionist ↗</button>
+</div>
+</section>
+
+<section class="page" id="page-profile">
+<div class="section-intro">
+<span class="eyebrow">LET'S MAKE IT PERSONAL</span>
+<h2>Your health profile</h2>
+<p>Share a few details to get nutrition estimates tailored to you.</p>
+</div>
+<form id="profileForm" class="panel form-panel">
+<div class="form-section-title"><span>01</span><div><b>About you</b><small>Basic details</small></div></div>
+<div class="form-grid">
+<label>Full name<input name="name" required placeholder="Your name"></label>
+<label>Age<input name="age" type="number" min="13" max="100" required></label>
+<label>Gender<select name="gender"><option value="female">Female</option><option value="male">Male</option><option value="other">Other / prefer not to say</option></select></label>
+<label>Height (cm)<input name="height" type="number" min="100" max="250" required></label>
+<label>Current weight (kg)<input name="weight" type="number" min="30" max="300" step="0.1" required></label>
+<label>Target weight (kg)<input name="targetWeight" type="number" min="30" max="300" step="0.1" required></label>
+</div>
+<div class="form-section-title"><span>02</span><div><b>Your lifestyle</b><small>Daily energy estimates</small></div></div>
+<div class="form-grid">
+<label>Activity level<select name="activity">
+<option value="1.2">Mostly sitting / little exercise</option>
+<option value="1.375">Light activity</option>
+<option value="1.55" selected>Moderate activity</option>
+<option value="1.725">Very active</option>
+<option value="1.9">Extra active</option>
+</select></label>
+<label>Primary goal<select name="goal">
+<option value="loss">Weight loss</option>
+<option value="maintain">Weight maintenance</option>
+<option value="gain">Weight gain</option>
+</select></label>
+<label>Dietary preference<select name="diet">
+<option>Vegetarian</option><option>Vegan</option><option>Eggetarian</option><option>Non-vegetarian</option><option>Anything</option>
+</select></label>
+<label>Preferred cuisine<input name="cuisine" placeholder="South Indian, North Indian"></label>
+<label>Meals per day<select name="meals"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+<label>Food allergies<input name="allergies" placeholder="Peanuts, shellfish..."></label>
+<label class="span-2">Medical dietary restrictions<textarea name="restrictions" rows="2"></textarea></label>
+</div>
+<div class="estimate-box" id="profileEstimate">
+<span>✳</span><div><b>Your nutrition estimates will appear here</b><p>These are estimates, not a medical diagnosis.</p></div>
+</div>
+<div class="form-actions">
+<p class="muted small-text">Your profile stays in this browser.</p>
+<button class="btn btn-dark" type="submit">Save my profile ↗</button>
+</div>
+</form>
+</section>
+
+<section class="page" id="page-journal">
+<div class="section-intro split-intro">
+<div><span class="eyebrow">BE MINDFUL, NOT PERFECT</span><h2>Your food journal</h2><p>Keep track of what fuels you throughout the day.</p></div>
+<input type="date" id="journalDate" class="date-input">
+</div>
+<div class="journal-summary stat-grid compact-grid">
+<article class="stat-card"><span>Calories</span><strong id="journalCal">0 <small>kcal</small></strong></article>
+<article class="stat-card"><span>Protein</span><strong id="journalPro">0 <small>g</small></strong></article>
+<article class="stat-card"><span>Carbs</span><strong id="journalCarb">0 <small>g</small></strong></article>
+<article class="stat-card"><span>Fat</span><strong id="journalFat">0 <small>g</small></strong></article>
+</div>
+<div class="journal-layout">
+<div class="panel add-food-panel">
+<span class="eyebrow">ADD TO YOUR DAY</span><h3>Log a meal</h3>
+<form id="quickAddForm">
+<label>Search food<input id="quickFood" list="foodOptions" placeholder="Try idli, dal, paneer…"><datalist id="foodOptions"></datalist></label>
+<div class="form-grid two">
+<label>Meal<select id="quickMeal"><option>Breakfast</option><option>Lunch</option><option>Snacks</option><option>Dinner</option></select></label>
+<label>Servings<input id="quickServings" type="number" value="1" min="0.25" max="20" step="0.25"></label>
+</div>
+<div id="quickFoodPreview" class="food-preview">Choose a food to see its nutrition.</div>
+<button class="btn btn-dark full" type="submit">＋ Add to journal</button>
+</form>
+<p class="small-text muted">Nutrition values are estimates per standard serving.</p>
+</div>
+<div class="meal-lists" id="journalMeals"></div>
+</div>
+</section>
+
+<section class="page" id="page-scanner">
+<div class="section-intro">
+<span class="eyebrow">SEE WHAT'S ON YOUR PLATE</span>
+<h2>AI food scanner</h2>
+<p>Upload a meal photo or type a food name. AI estimates are a guide, not a lab measurement.</p>
+</div>
+<div class="scanner-layout">
+<div class="panel scanner-input">
+<div class="upload-zone" id="dropZone">
+<input type="file" id="foodImage" accept="image/png,image/jpeg,image/webp" hidden>
+<div id="uploadPlaceholder">
+<div class="upload-icon">＋</div><b>Drop your meal photo here</b>
+<p>or <button type="button" class="inline-btn" id="browseImage">browse files</button></p>
+<small>JPG, PNG or WEBP · Max 5 MB</small>
+</div>
+<img id="imagePreview" alt="Selected food preview" hidden>
+</div>
+<button class="remove-image" id="removeImage" hidden>Remove image ×</button>
+<label>Or describe your food<input id="foodDescription" placeholder="e.g. 2 idlis with sambar"></label>
+<button class="btn btn-dark full" id="analyzeFood">✧ Analyze nutrition</button>
+<p class="small-text muted">Image analysis requires a vision-capable Groq model. Estimates may be uncertain.</p>
+</div>
+<div class="panel scanner-result" id="scanResult">
+<div class="empty-state"><div>◉</div><b>Your plate, decoded.</b><p>Upload a photo or describe your meal to see an estimated nutrition breakdown.</p></div>
+</div>
+</div>
+<div id="scanSaveArea" hidden></div>
+</section>
+
+<section class="page" id="page-planner">
+<div class="section-intro split-intro">
+<div><span class="eyebrow">A WEEK OF EATING WELL</span><h2>Your AI meal planner</h2><p>Practical, preference-aware meals built around your daily targets.</p></div>
+<button class="btn btn-dark" id="generatePlan">✳ Generate 7-day plan</button>
+</div>
+<div class="plan-warning">ⓘ Meal plans are general wellness suggestions. Consult a registered dietitian for medical conditions or therapeutic diets.</div>
+<div id="planContent" class="plan-content">
+<div class="panel empty-plan"><div>✳</div><h3>Your next week, thoughtfully planned.</h3><p>Save your profile and generate a balanced seven-day meal plan.</p><button class="btn btn-outline" data-page="profile">Complete your profile</button></div>
+</div>
+</section>
+
+<section class="page" id="page-calculator">
+<div class="section-intro"><span class="eyebrow">KNOW WHAT'S ON YOUR PLATE</span><h2>Food calorie calculator</h2><p>Explore common foods and calculate nutrition by serving size.</p></div>
+<div class="panel calculator-panel">
+<div class="search-row"><input id="foodSearch" placeholder="Search idli, rice, dal, fruits…"><span>⌕</span></div>
+<div class="food-categories" id="foodCategories">
+<button class="category active" data-category="All">All foods</button>
+<button class="category" data-category="Indian">Indian staples</button>
+<button class="category" data-category="Protein">Protein</button>
+<button class="category" data-category="Fruit">Fruits & nuts</button>
+</div>
+<div class="food-grid" id="foodGrid"></div>
+</div>
+</section>
+
+<section class="page" id="page-progress">
+<div class="section-intro"><span class="eyebrow">PROGRESS, NOT PERFECTION</span><h2>Your progress</h2><p>Notice the patterns. Celebrate the small wins.</p></div>
+<div class="progress-top">
+<div class="panel weight-entry">
+<span class="eyebrow">WEIGHT CHECK-IN</span><h3>Log your weight</h3>
+<form id="weightForm">
+<label>Today's weight (kg)<input id="weightInput" type="number" min="25" max="300" step="0.1" required></label>
+<button class="btn btn-dark full">Save check-in</button>
+</form>
+<div class="weight-current"><span>Current</span><b id="currentWeight">— kg</b><span>Target</span><b id="targetWeightDisplay">— kg</b></div>
+</div>
+<div class="panel goal-progress">
+<span class="eyebrow">YOUR JOURNEY</span><h3>Goal progress</h3>
+<div class="goal-track"><span id="goalBar"></span></div>
+<div class="goal-numbers"><b id="goalPercent">0%</b><span id="goalCaption">Set your target weight in profile</span></div>
+<p class="small-text muted">Weight naturally fluctuates.</p>
+</div>
+</div>
+<div class="panel chart-panel progress-chart">
+<div class="panel-heading"><div><span class="eyebrow">THE BIGGER PICTURE</span><h3>Weight history</h3></div>
+<select id="weightRange" class="mini-select"><option value="all">All time</option><option value="30">30 days</option><option value="7">7 days</option></select>
+</div>
+<div class="chart-wrap tall"><canvas id="weightChart"></canvas></div>
+</div>
+<div class="panel history-panel">
+<div class="panel-heading"><h3>Recent check-ins</h3></div>
+<div id="weightHistory"></div>
+</div>
+</section>
+
+<section class="page" id="page-assistant">
+<div class="section-intro"><span class="eyebrow">A LITTLE GUIDANCE, WHEN YOU NEED IT</span><h2>Ask NutriTrack AI</h2><p>Your nutrition companion for everyday food decisions.</p></div>
+<div class="chat-layout panel">
+<div class="chat-top">
+<div class="ai-avatar">✳</div>
+<div><b>NutriTrack assistant</b><small><span class="online-dot"></span> Ready to help</small></div>
+<span class="chat-context">Uses your saved nutrition profile</span>
+</div>
+<div class="chat-messages" id="chatMessages">
+<div class="chat-bubble assistant">Hey there! 👋 I'm here to help you make sense of food, nutrition and healthy habits. What's on your mind?</div>
+</div>
+<div class="suggestion-chips">
+<button>What should I eat today?</button>
+<button>Affordable protein-rich foods</button>
+<button>How can I balance my meals?</button>
+</div>
+<form id="chatForm" class="chat-compose">
+<input id="chatInput" placeholder="Ask me anything about nutrition…" autocomplete="off">
+<button class="send-btn" aria-label="Send message">↑</button>
+</form>
+<p class="small-text muted chat-disclaimer">AI can make mistakes. For medical advice, consult a qualified professional.</p>
+</div>
+</section>
+
+<section class="page" id="page-settings">
+<div class="section-intro"><span class="eyebrow">YOUR DATA, YOUR CHOICE</span><h2>Settings & privacy</h2><p>Your information is stored locally in this browser. No account is needed.</p></div>
+<div class="settings-grid">
+<div class="panel setting-card"><span class="setting-icon">♙</span><h3>Personal profile</h3><p>Update your goals and dietary preferences.</p><button class="btn btn-outline" data-page="profile">Edit profile</button></div>
+<div class="panel setting-card"><span class="setting-icon">⇩</span><h3>Export your data</h3><p>Download a JSON backup of your nutrition data.</p><button class="btn btn-outline" id="exportData">Export JSON</button></div>
+<div class="panel setting-card"><span class="setting-icon">⇧</span><h3>Import a backup</h3><p>Restore a previously exported JSON file.</p><input type="file" id="importFile" accept="application/json" hidden><button class="btn btn-outline" id="importData">Import JSON</button></div>
+<div class="panel setting-card danger-card"><span class="setting-icon">⌫</span><h3>Clear all data</h3><p>Permanently remove saved information from this browser.</p><button class="btn btn-danger" id="clearData">Clear my data</button></div>
+</div>
+<div class="privacy-note">🔒 <div><b>Privacy note</b><p>LocalStorage is browser storage, not encrypted health-record storage. AI prompts and selected food images are sent to your configured Groq proxy.</p></div></div>
+</section>
+</div>
+<footer>© 2027 NutriTrack AI <span>Made for mindful living ✳</span></footer>
+</main>
+</div>
+
+<nav class="mobile-nav">
+<button class="active" data-page="dashboard"><i>◫</i><small>Home</small></button>
+<button data-page="journal"><i>▤</i><small>Journal</small></button>
+<button data-page="scanner"><i>◎</i><small>Scan</small></button>
+<button data-page="planner"><i>✳</i><small>Plan</small></button>
+<button data-page="progress"><i>↗</i><small>Progress</small></button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-backdrop" id="confirmModal" hidden>
+<div class="modal">
+<div class="modal-icon">!</div>
+<h3 id="modalTitle">Are you sure?</h3>
+<p id="modalText">This action cannot be undone.</p>
+<div class="modal-actions">
+<button class="btn btn-outline" id="modalCancel">Cancel</button>
+<button class="btn btn-danger" id="modalConfirm">Confirm</button>
+</div>
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
