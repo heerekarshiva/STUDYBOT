@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: sdc-circuit-dna
+    runtime: docker
+    envVars:
+      - {key: GROQ_API_KEY, sync: false}
